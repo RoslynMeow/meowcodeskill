@@ -8,6 +8,7 @@
 |---|---|
 | [`codeup-pr-workflow`](codeup-pr-workflow/SKILL.md) | 阿里云 Codeup 的分支与 PR 工作流：`Master` 存正式版本、`dev` 日常集成、`feat/*` PR 合并、合并报告、普通 merge（禁止 ff-only），以及按 `STEP.md` 阶段重建历史的线性快照模式；附带 `scripts/codeup_pr.py` 操作 Codeup OpenAPI |
 | [`git-init-dual-remote`](git-init-dual-remote/SKILL.md) | **可选**能力：初始化/重建 Git 仓库（空 `Master` 根提交、`dev` 线性提交与轻量标签、Release merge），按需配置 Codeup + GitHub 双远端同步、创建 Private GitHub 仓库、处理邮箱隐私与版本节点 |
+| [`project-docs-workflow`](project-docs-workflow/SKILL.md) | 新任务开始时询问用户是否启用项目文档记录（`README.md` / `STEP.md` / `INSTRUCT.md` / `DESIGN.md`），按任务/PR 增量维护文档，并要求关键代码注释默认中英双语 |
 
 > `git-init-dual-remote` 不是所有 Git 仓库的默认操作；只有用户明确要求初始化仓库、重建历史或配置双远端同步时才使用。
 
