@@ -87,7 +87,17 @@ git push -u origin feat/<name>
 
 4. 向用户报告 PR 链接和当前状态。
 5. **只有用户明确指示合并后才合并**。合并前先给 PR 发表合并报告评论，再执行普通 merge。
-6. 合并后同步本地分支；是否删除 feat 分支按用户要求或先保留。
+6. 合并后同步 `dev`，并**删除已合并的 feat 分支（本地 + 远端）**，仓库里只保留正在开发中的 `feat/*` 分支：
+
+```bash
+git fetch origin
+git switch dev
+git merge --ff-only origin/dev
+git branch -d feat/<name>            # 已合并时才可 -d
+git push origin --delete feat/<name>
+```
+
+说明：删除已合并的 feat 分支不会丢失任何提交（合并提交已把其提交纳入 `dev` 历史），PR 记录和评论仍保留，代码搜索/索引继续基于 `dev`/`Master`。不要删除仍在开发、尚未合并的 feat 分支，也不要删除 `dev`/`Master`。
 
 ### 3. dev → Master（发布/测试完成）
 
@@ -121,7 +131,7 @@ git switch dev
 **风险与未完成项**：<...>
 
 **分支**：`<source>` → `<target>`
-**合并后状态**：<目标分支指向的合并提交、源分支是否保留>
+**合并后状态**：<目标分支指向的合并提交。feat→dev：源 feat 分支已删除（本地+远端），只保留开发中的 feat 分支；dev→Master：保留 dev 分支>
 ```
 
 - 报告内容必须来自实际检查结果，不要编造测试通过。
@@ -132,6 +142,7 @@ git switch dev
 - **未经用户明确指示，不得合并任何 PR**；创建 PR 后等待用户决定。
 - 不得对 `Master` 或 `dev` 执行 `git push --force` / `--force-with-lease` / rebase / reset 等改写历史的操作，除非用户明确要求。
 - 禁止用 `ff-only` 或 squash 合并 PR 来“图省事”；必须用 `no-fast-forward` 保留合并提交和时间线。
+- 已合并进 `dev` 的 `feat/*` 分支在合并完成后及时删除（本地 `git branch -d` + 远端 `git push origin --delete`）；仓库只保留仍在开发中的 feat 分支。`dev` 和 `Master` 永远保留。
 - 不要把令牌、密码写进仓库或命令输出；读取凭据后不要在回复里回显。
 - 合并前确认源分支/目标分支正确、工作区干净、无未提交改动；避免把 `build/` 等生成物提交进去。
 - 操作完成后向用户报告：PR 链接、PR 状态、合并提交哈希、本地/远端分支状态。
